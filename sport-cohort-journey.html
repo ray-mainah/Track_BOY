@@ -71,6 +71,23 @@ svg text{font-family:inherit}
 .chk label{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px 5px 9px;font-size:13px;cursor:pointer;user-select:none}
 .chk input{accent-color:var(--ink);width:15px;height:15px;margin:0;cursor:pointer}
 #alv svg:has(.lk:hover) .lk:not(:hover){opacity:.08}
+section{scroll-margin-top:96px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:800;margin-right:9px;vertical-align:2px}
+.take{border-left:3px solid var(--with);background:color-mix(in srgb,var(--with) 7%,transparent);border-radius:0 10px 10px 0;padding:7px 12px;margin:12px 0 0;font-size:13.5px;color:var(--ink)}
+.take::before{content:"Takeaway";display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--with);margin-bottom:1px}
+.glance ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.glance li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:14.5px}
+.glance li>span{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:color-mix(in srgb,var(--with) 16%,transparent);color:var(--with);font-weight:800;font-size:12.5px}
+.kpi .k{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}.kpi .x{font-size:12px;color:var(--muted);margin-top:3px}
+.jump{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;font-size:12.5px}
+.jump a{color:var(--ink2);text-decoration:none;border-radius:999px;padding:3px 9px}.jump a:hover,.jump a:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.jump a b{color:var(--ink);margin-right:3px}
+details.how{margin:10px 0 0}details.how summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0;width:max-content;max-width:100%}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:10px 22px;margin:10px 0 0;font-size:13.5px}
+.gloss div b{display:block}.gloss div span{color:var(--ink2)}
+.scale{display:inline-block;width:120px;height:11px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--with) 25%,var(--surface)),var(--with))}
+:focus-visible{outline:2px solid var(--without);outline-offset:2px}
+@media (max-width:700px){.jump{display:none}}
 </style>
 </head>
 <body>
@@ -79,65 +96,85 @@ svg text{font-family:inherit}
   <h1>Following the boys in sport, from 13 to 17</h1>
   <p class="lede">These are the boys who were on a school or community team at 13 and in school, so the data can track them. Year by year, this page shows where they fall off, which pressures are present when they do, which factors play the biggest role, and where they land at 17.</p>
   <div class="syn"><b>Synthetic data.</b> Every boy is computer-generated and calibrated to figures from the Kenyan source reports. The effect of each pressure is built into the simulation, so these charts show how the model behaves, not real-world findings.</div>
+  <details class="how card"><summary>How to read this page: the terms in plain words</summary>
+    <p class="sub" style="margin-top:6px">Pick a pressure in the bar below and every chart, number and takeaway updates to compare boys who faced it with boys who did not. Hover (or tab to) any bar, ribbon or cell for exact numbers.</p>
+    <div class="gloss">
+      <div><b>Pressure</b><span>A hardship or risk in a boy's life, such as a poor household, child labor or substance use. "Faced by 17" means at any point from 13 to 17.</span></div>
+      <div><b>On track vs lost</b><span>A boy is <b style="display:inline">lost</b> in a year when his school-and-sport path is stalled or collapsed, or he is out of school. Everyone else is on track.</span></div>
+      <div><b>Thriving, strained, stalled, collapsed</b><span>Four levels for how a boy still in school is doing that year, from best to worst. The last two count as lost.</span></div>
+      <div><b>Sports academy track</b><span>The boy has moved onto a sports academy pathway. Counted as on track.</span></div>
+      <div><b>TVET and NEET</b><span>TVET is technical and vocational training. NEET means not in education, employment or training.</span></div>
+      <div><b>Ratio (x2.0)</b><span>How many times more common something is in one group than another. x1.0 means no difference.</span></div>
+      <div><b>Extra boys lost</b><span>How many more boys ended up lost than if the boys facing a pressure had the same risk as boys without it. Big when a pressure is both common and harmful.</span></div>
+      <div><b>Odds ratio</b><span>A pressure's own effect once all the other pressures are taken into account. 2 means the odds of being lost double. If its line crosses 1, the effect is not clear.</span></div>
+    </div>
+  </details>
 </div>
 <div class="sticky"><div class="wrap">
-  <b>Pressure:</b><select id="fsel" aria-label="Pressure"></select>
+  <b>Focus on pressure:</b><select id="fsel" aria-label="Pressure to focus on"></select>
   <b>Show:</b><div class="chk" id="vchk" role="group" aria-label="Groups to show on the graphs">
     <label><input type="checkbox" data-s="all" checked><i class="sw" style="background:var(--neutral)"></i>All boys</label>
     <label><input type="checkbox" data-s="with" checked><i class="sw" style="background:var(--with)"></i>With the pressure</label>
     <label><input type="checkbox" data-s="without" checked><i class="sw" style="background:var(--without)"></i>Without</label></div>
-  <span style="font-size:13px;color:var(--ink2)" id="fn"></span>
+  <nav class="jump" aria-label="Sections"><a href="#s1"><b>1</b>Journey</a><a href="#s2"><b>2</b>When they fall</a><a href="#s3"><b>3</b>Pressures</a><a href="#s4"><b>4</b>Biggest factors</a><a href="#s5"><b>5</b>At 17</a></nav>
+  <span style="font-size:13px;color:var(--ink2);flex-basis:100%" id="fn"></span>
 </div></div>
 
 <main class="wrap">
-<section><div class="kpis" id="kpis"></div></section>
+<section style="margin-top:22px"><div class="kpis" id="kpis"></div>
+  <div class="card glance" style="margin-top:12px"><h2>At a glance</h2><p class="sub" style="margin:0">The main story in five lines, for all the boys followed. Lines 3 and 4 follow the pressure you pick.</p><ol id="glance"></ol></div></section>
 
-<section>
+<section id="s1">
   <div class="card">
-    <div class="hd"><div><h2>The journey: where each boy is, year by year</h2><p class="sub" id="h1sub"></p></div>
+    <div class="hd"><div><h2><span class="num">1</span>The journey: where each boy is, year by year</h2><p class="sub" id="h1sub"></p></div>
       <div class="seg" id="cmode"><button data-m="state" aria-pressed="true">Colour by where they go</button><button data-m="factor" aria-pressed="false">Colour by the pressure</button></div></div>
     <div class="legend" id="h1leg"></div>
     <div class="scr"><div class="plot" id="alv" style="min-width:780px"></div></div>
-    <p class="src" id="h1src"></p>
+    <p class="take" id="h1src"></p>
   </div>
 </section>
 
-<section>
-  <h2>How many fall off, and at what age?</h2>
-  <p class="lede">A boy is "lost" in a year when his career is stalled or collapsed, or he is out of school. The left chart shows the share lost at each age; the right shows boys becoming lost for the first time.</p>
+<section id="s2">
+  <h2><span class="num">2</span>How many fall off, and at what age?</h2>
+  <p class="lede">A boy is "lost" in a year when his school-and-sport path is stalled or collapsed, or he is out of school. The left chart shows the share lost at each age (higher is worse); the right shows when boys become lost for the first time.</p>
   <div class="grid2">
     <div class="card"><h3>Share of the boys who are lost, by age</h3><div class="legend" id="l1"></div><div class="plot" id="c1"></div></div>
     <div class="card"><h3>Boys becoming lost for the first time</h3><p class="sub" id="c2sub"></p><div class="legend" id="l2"></div><div class="plot" id="c2"></div></div>
   </div>
+  <p class="take" id="t2"></p>
 </section>
 
-<section>
+<section id="s3">
   <div class="card">
-    <h2>Which pressures are present when boys fall?</h2>
-    <p class="sub">For boys first lost at each age, how much more common is each pressure than among boys who stayed on track through 17? Cells show the ratio (x1.0 = no difference). Click a row to highlight it everywhere.</p>
+    <h2><span class="num">3</span>Which pressures are present when boys fall?</h2>
+    <p class="sub">Each column is the boys who were first lost at that age. Each cell compares them with boys who stayed on track all the way to 17: x2.0 means the pressure was twice as common among the boys who fell. Darker = stronger link. Click a pressure name to focus on it everywhere.</p>
+    <div class="legend"><span><i class="sw" style="background:var(--grid)"></i>No difference (x1.0 or less)</span><span>x1.1 <i class="scale"></i> x3.5 or more</span><span>- = not enough boys to compare</span></div>
     <div class="scr"><div class="hm" id="heat"></div></div>
     <p class="src">Pressures are counted if faced in that year or earlier. "Violence in 2+ years" cannot show at 13. Ratios on small groups are noisy.</p>
+    <p class="take" id="t3"></p>
   </div>
 </section>
 
-<section>
-  <h2>Which factors play the biggest role?</h2>
-  <div class="hd"><p class="lede" style="margin:0">Left: extra boys lost because of each pressure (how many boys it reaches times how much it raises the risk). Right: each pressure's independent effect after accounting for all the others. Click a row to highlight it.</p>
+<section id="s4">
+  <h2><span class="num">4</span>Which factors play the biggest role?</h2>
+  <div class="hd"><p class="lede" style="margin:0">Two ways to rank the pressures. <b>Left</b>, the total toll: how many extra boys each pressure costs, which grows with how many boys it reaches and how much it raises the risk. <b>Right</b>, the pure effect: how much each pressure raises the odds on its own, after accounting for all the others. Click a row to focus on that pressure.</p>
     <div class="seg" id="mseg"><button data-m="lost" aria-pressed="true">Lost (stalled, collapsed or out of school)</button><button data-m="left" aria-pressed="false">Left school</button></div></div>
   <div class="grid2" style="margin-top:12px">
     <div class="card"><h3>Extra boys lost by 17</h3><p class="sub" id="rksub"></p><div class="rk" id="rk"></div></div>
-    <div class="card"><h3>Independent effect: odds ratio after adjusting for all pressures</h3><p class="sub">Dot = odds ratio, line = 95% range. Right of the dashed line raises the chance.</p><div class="plot" id="forest"></div></div>
+    <div class="card"><h3>Independent effect: odds ratio after adjusting for all pressures</h3><p class="sub">Dot = odds ratio, line = 95% range. Orange = clearly raises the chance; grey = no clear effect.</p><div class="plot" id="forest"></div></div>
   </div>
+  <p class="take" id="t4"></p>
 </section>
 
-<section>
-  <h2>Where the boys land at 17</h2>
+<section id="s5">
+  <h2><span class="num">5</span>Where the boys land at 17</h2>
   <p class="lede" id="landl"></p>
   <div class="grid2">
     <div class="card"><h3>Where they are at 17</h3><div class="legend" id="l3"></div><div class="plot" id="c3"></div></div>
     <div class="card"><h3>How many come out the other end?</h3><p class="sub">Share of the cohort reaching each step by 17</p><div class="legend" id="l4"></div><div class="plot" id="c4"></div></div>
   </div>
   <div class="card" style="margin-top:14px"><h3>After school: where the boys who left school land</h3><p class="sub" id="afsub"></p><div class="legend" id="l5"></div><div class="plot" id="c5"></div></div>
+  <p class="take" id="t5"></p>
 </section>
 </main>
 <div id="tip"></div>
@@ -190,6 +227,13 @@ const tipEl=$('#tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tipEl.style.opacity=0;return}
  tipEl.innerHTML=t.getAttribute('data-tip');tipEl.style.opacity=1;const w=tipEl.offsetWidth,h=tipEl.offsetHeight;let x=e.clientX+14,y=e.clientY+14;
  if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tipEl.style.left=Math.max(8,x)+'px';tipEl.style.top=Math.max(8,y)+'px'});
+const showTipAt=(t,x,y)=>{tipEl.innerHTML=t;tipEl.style.opacity=1;const w=tipEl.offsetWidth,h=tipEl.offsetHeight;if(x+w>innerWidth-8)x=innerWidth-w-8;if(y+h>innerHeight-8)y=y-h-40;tipEl.style.left=Math.max(8,x)+'px';tipEl.style.top=Math.max(8,y)+'px'};
+document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t)return;const r=t.getBoundingClientRect();showTipAt(t.getAttribute('data-tip'),r.left,r.bottom+8)});
+document.addEventListener('focusout',()=>{tipEl.style.opacity=0});
+const oneIn=x=>x>0?`about 1 in ${Math.max(1,Math.round(1/x))}`:'none';
+const times=(a,b)=>{if(!(b>0))return'more likely';const r=a/b;return r>=1.05?`<b>${r.toFixed(1)} times as likely</b>`:r<=.95?`<b>less likely</b> (${r.toFixed(1)}x)`:'<b>about as likely</b>'};
+const L17=b=>b.lost17;
+const toll=(rs,y,id)=>{const w=rs.filter(b=>b.fx[id][4]),o=rs.filter(b=>!b.fx[id][4]);return w.length&&o.length?w.length*(share(w,y)-share(o,y)):null};
 const tp=h=>`data-tip="${esc(h)}"`,dotc=c=>`<span class="sw" style="background:${c}"></span>`;
 const legend=(id,items)=>{$(id).innerHTML=items.map(i=>`<span><i class="sw" style="background:${i.c}"></i>${esc(i.n)}</span>`).join('')};
 const curve=pts=>{let d='';for(let i=1;i<pts.length;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],xm=(x0+x1)/2;d+=`C${xm},${y0} ${xm},${y1} ${x1},${y1}`}return d};
@@ -284,7 +328,8 @@ function groupH(el,o){
 }
 function forest(el,rows){
   const W=Math.max(el.clientWidth,300),lw=Math.min(160,W*.38),rh=30,m={l:lw+10,r:14,t:6},H=m.t+rh*rows.length+30,pw=W-m.l-m.r,lo=Math.log(0.5),hi=Math.log(30),xs=v=>m.l+pw*(Math.log(Math.min(Math.max(v,.5),30))-lo)/(hi-lo);
-  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Adjusted odds ratios">`;
+  let s=`<svg viewBox="0 0 ${W} ${H+20}" role="img" aria-label="Adjusted odds ratios">`;
+  s+=`<text class="tk" x="${xs(1)-8}" y="${H+12}" text-anchor="end">&#8592; lowers the chance</text><text class="tk" x="${xs(1)+8}" y="${H+12}" style="fill:var(--with);font-weight:700">raises the chance &#8594;</text>`;
   [.5,1,2,5,10,30].forEach(v=>s+=`<line class="gl" x1="${xs(v)}" x2="${xs(v)}" y1="${m.t}" y2="${H-24}"/><text class="tk" x="${xs(v)}" y="${H-8}" text-anchor="middle">${v}</text>`);
   s+=`<line x1="${xs(1)}" x2="${xs(1)}" y1="${m.t}" y2="${H-24}" style="stroke:var(--ink2)" stroke-dasharray="4 3"/>`;
   rows.forEach((r,i)=>{const yy=m.t+rh*i+rh/2,e=EX[r.id],sel=st.f===r.id,sig=r.lo>1||r.hi<1,c=sig?'var(--with)':'var(--muted)';
@@ -306,8 +351,23 @@ const groups=()=>{const e=EX[st.f],w=withF(),o=withoutF();return[
 function kpis(){
   const P=pop(),e=EX[st.f],tag=st.v==='both'?'':(st.v==='with'?` (with: ${e.n})`:` (without: ${e.n})`);
   const lost=a=>share(P,b=>lostS(b.s[a])),left=share(P,b=>b.left17),aca=share(P,b=>bit(b.r[2],8)),cty=share(P,b=>bit(b.r[2],7));
-  $('#kpis').innerHTML=[[P.length.toLocaleString(),'boys in sport and in school at 13'+tag],[`${pct(1-lost(0),0)} to ${pct(1-lost(4),0)}`,'on track (not lost): age 13 vs age 17'],[pct(left,0),'have left school by 17'],[pct(cty,0),'reached county level'],[pct(aca,1),'reached national or academy level']]
-   .map(x=>`<div class="kpi"><div class="v">${x[0]}</div><div class="d">${x[1]}</div></div>`).join('')}
+  const drop=Math.round(100*(lost(4)-lost(0)));
+  $('#kpis').innerHTML=[['Boys followed',P.length.toLocaleString(),'in sport and in school at 13'+tag,'tracked every year to 17'],
+    ['On track',`${pct(1-lost(0),0)} &#8594; ${pct(1-lost(4),0)}`,'not lost, at 13 vs at 17',drop>0?`down ${drop} points in four years`:'no fall over four years'],
+    ['Left school',pct(left,0),'are out of school by 17',oneIn(left)+' boys'],
+    ['County level',pct(cty,0),'reached county level in sport',oneIn(cty)+' boys'],
+    ['Top level',pct(aca,1),'reached national or academy level',oneIn(aca)+' boys']]
+   .map(x=>`<div class="kpi"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div><div class="x">${x[3]}</div></div>`).join('')}
+function glance(){
+  const e=EX[st.f],l=a=>share(C,b=>lostS(b.s[a])),nl=[1,2,3,4].map(i=>({a:AGES[i],n:C.filter(b=>!lostS(b.s[i-1])&&lostS(b.s[i])).length})).sort((p,q)=>q.n-p.n)[0];
+  const rk=EXPS.map(x=>({id:x.id,ex:toll(C,L17,x.id)})).filter(r=>r.ex!=null).sort((p,q)=>q.ex-p.ex),pos=rk.findIndex(r=>r.id===st.f),me=rk[pos];
+  const rw=share(e.w,L17),ro=share(e.o,L17);
+  const L=[`<b>${pct(l(4),0)} of the boys are lost by 17</b>, up from ${pct(l(0),0)} at 13. That is ${oneIn(l(4))}.`,
+    `The biggest one-year fall comes at <b>age ${nl.a}</b>, when ${nl.n.toLocaleString()} boys who were on track become lost.`,
+    `Boys who faced <b>${esc(e.n.toLowerCase())}</b> are ${times(rw,ro)} to be lost by 17: ${pct(rw,0)} of them, against ${pct(ro,0)} of boys who did not.`,
+    me?`${esc(e.n)} reaches ${pct(e.w.length/NC,0)} of the boys and accounts for about <b>${Math.round(me.ex)>=0?'+':''}${Math.round(me.ex).toLocaleString()} extra lost boys</b>, ranking <b>#${pos+1} of ${rk.length}</b> pressures${pos===0?', the biggest toll of any pressure':`. The top one is ${esc(EX[rk[0].id].n.toLowerCase())}`}.`:`${esc(e.n)} reaches ${pct(e.w.length/NC,0)} of the boys.`,
+    `Only <b>${pct(share(C,b=>bit(b.r[2],8)),1)}</b> reach national or academy level by 17, while <b>${pct(share(C,b=>b.left17),0)}</b> have left school.`];
+  $('#glance').innerHTML=L.map((t,i)=>`<li><span>${i+1}</span><div>${t}</div></li>`).join('')}
 function hero(){
   const e=EX[st.f],P=pop(),mode=st.v==='both'?st.cm:'state',who=st.v==='both'?'':(st.v==='with'?`who faced "${e.n}" `:`who did not face "${e.n}" `);
   $('#cmode').style.display=st.v==='both'?'':'none';
@@ -315,7 +375,7 @@ function hero(){
   legend('#h1leg',mode==='state'?HN.map((n,i)=>({n,c:HC[i]})):[{n:`Faced: ${e.n}`,c:'var(--with)'},{n:'Did not',c:'var(--neutral)'}]);
   alluvial($('#alv'),P,mode);
   const f=(a,k)=>share(P,b=>k(b.s[a]));
-  $('#h1src').textContent=`At 13, ${pct(f(0,s=>s>=3),0)} were already stalled or out of school. By 17, ${pct(f(4,s=>s>=3),0)} are lost: ${pct(f(4,s=>s===3),0)} stalled, ${pct(f(4,s=>s===4),0)} collapsed and ${pct(f(4,s=>s>=5),0)} out of school.`;
+  $('#h1src').innerHTML=`At 13, ${pct(f(0,s=>s>=3),0)} were already stalled or collapsed. By 17, <b>${pct(f(4,s=>s>=3),0)} are lost</b>: ${pct(f(4,s=>s===3),0)} stalled, ${pct(f(4,s=>s===4),0)} collapsed and ${pct(f(4,s=>s>=5),0)} out of school. Follow the dark ribbons at the bottom to see boys leaving school.`;
 }
 function fall(){
   const e=EX[st.f],G=groups(),lo=(rs,a)=>100*share(rs,b=>lostS(b.s[a]));
@@ -332,6 +392,8 @@ function fall(){
     legend('#l2',[]);
     barsStack($('#c2'),{aria:'Boys becoming lost for the first time',cats:AGES.map((a,i)=>i===0?'Already at 13':'Age '+a),extra:AGES.map((a,i)=>`${g.rs.filter(b=>b.fl===i).length.toLocaleString()} boys`),series:[{n:g.k,c:g.c,vals:AGES.map((_,a)=>100*g.rs.filter(b=>b.fl===a).length/v)}]});
   }
+  const rw=share(withF(),L17),ro=share(withoutF(),L17),pk=[1,2,3,4].map(i=>({a:AGES[i],n:P.filter(b=>b.fl===i).length})).sort((p,q)=>q.n-p.n)[0];
+  $('#t2').innerHTML=`By 17, ${pct(rw,0)} of boys who faced ${esc(e.n.toLowerCase())} are lost, against ${pct(ro,0)} of boys who did not: ${times(rw,ro)}. Many boys are already off track at 13; after that, the most first-time falls come at <b>age ${pk.a}</b> (${pk.n.toLocaleString()} boys).`;
 }
 function heat(){
   const P=pop(),fallen=AGES.map((_,a)=>P.filter(b=>b.fl===a)),stay=P.filter(b=>b.fl===-1);
@@ -341,6 +403,9 @@ function heat(){
       const a_=L==null?0:Math.min(Math.max((L-1)/2.5,0),1),bg=L==null||L<=1.05?'var(--grid)':`color-mix(in srgb,var(--with) ${Math.round(25+a_*75)}%,var(--surface))`;
       const t=`<b>${esc(e.n)}, ${a===0?'already lost at 13':'first lost at '+AGES[a]}</b><br>Among these boys: <b>${pct(pf,0)}</b><br>Among boys who stayed on track: <b>${pct(ps,0)}</b>`;
       h+=`<div class="c" style="background:${bg};color:${a_>.55?'#fff':'var(--ink)'}" ${tp(t)}>${L==null?'-':'x'+L.toFixed(1)}</div>`})});
+  let best=null,mine=null;EXPS.forEach(e=>AGES.forEach((_,a)=>{if(fallen[a].length<30)return;const ps=share(stay,b=>b.fx[e.id][a]);if(!(ps>0))return;const L=share(fallen[a],b=>b.fx[e.id][a])/ps,o={e,a,L};if(!best||L>best.L)best=o;if(e.id===st.f&&(!mine||L>mine.L))mine=o}));
+  const ag=a=>a===0?'already lost at 13':'first lost at '+AGES[a];
+  $('#t3').innerHTML=best?`The strongest link: <b>${esc(best.e.n.toLowerCase())}</b> is x${best.L.toFixed(1)} as common among boys ${ag(best.a)} as among boys who stayed on track.`+(mine&&mine.e!==best.e?` For ${esc(mine.e.n.toLowerCase())}, the link is strongest for boys ${ag(mine.a)} (x${mine.L.toFixed(1)}).`:''):'Too few boys in these groups to compare.';
   $('#heat').innerHTML=h;$('#heat').querySelectorAll('.rl').forEach(b=>b.onclick=()=>{st.f=b.dataset.f;renderAll()});
 }
 function roles(){
@@ -351,7 +416,9 @@ function roles(){
     return `<button class="rr" data-f="${r.e.id}" aria-pressed="${st.f===r.e.id}" ${tp(t)}><span class="n">${esc(r.e.n)}<br><small>reaches ${pct(r.w.length/P.length,0)}</small></span><span class="t"><i style="width:${Math.max(r.ex,0)/mx*100}%"></i></span><span class="v">${r.ex>=0?'+':''}${Math.round(r.ex).toLocaleString()}</span></button>`}).join('');
   $('#rk').querySelectorAll('.rr').forEach(b=>b.onclick=()=>{st.f=b.dataset.f;renderAll()});
   if(st.v==='both')forest($('#forest'),[...DATA.models[st.m]].map(m=>({id:m[0],or:m[1],lo:m[2],hi:m[3]})).sort((a,b)=>b.or-a.or));
-  else $('#forest').innerHTML=`<p class="sub" style="padding:14px 0">Odds ratios are fitted on all the boys together, so they cannot be split by group. Switch to "Compare both" to see them.</p>`;
+  const fr=st.v==='both'?DATA.models[st.m].filter(m=>m[1]<100&&m[2]>1).sort((a,b)=>b[1]-a[1])[0]:null,top=rows[0],out=st.m==='lost'?'lost':'out of school';
+  $('#t4').innerHTML=top?`<b>${esc(top.e.n)}</b> costs the most boys: about ${Math.round(top.ex).toLocaleString()} extra ${out} by 17, because it reaches ${pct(top.w.length/P.length,0)} of the boys and raises the risk from ${pct(top.ro,0)} to ${pct(top.rw,0)}.`+(fr?` Taken on its own, <b>${esc(EX[fr[0]].n.toLowerCase())}</b> has the strongest effect: it multiplies the odds by ${fr[1].toFixed(1)}.`:''):'';
+  if(st.v!=='both')$('#forest').innerHTML=`<p class="sub" style="padding:14px 0">Odds ratios are fitted on all the boys together, so they cannot be split by group. Switch to "Compare both" to see them.</p>`;
 }
 function land(){
   const e=EX[st.f],G=groups();
@@ -366,15 +433,17 @@ function land(){
   $('#afsub').textContent=`${lf(P).length.toLocaleString()} of the ${P.length.toLocaleString()} boys shown (${pct(lf(P).length/P.length,0)}) have left school by 17.`;
   const cats5=AC.map(a=>({n:a[1],c:a[2]}));legend('#l5',cats5);
   stackH($('#c5'),{aria:'Where boys who left school land',cats:cats5,rows:G.map(g=>({label:g.k,counts:ac(g.rs),total:lf(g.rs).length}))});
+  const sw=share(withF(),b=>b.left17===0),so=share(withoutF(),b=>b.left17===0),L=lf(P),bad=share(L,b=>act(b.r[7])>=5),trn=share(L,b=>act(b.r[7])===2);
+  $('#t5').innerHTML=`${pct(sw,0)} of boys who faced ${esc(e.n.toLowerCase())} are still in school at 17, against ${pct(so,0)} of boys who did not. Of the boys who leave school, <b>${pct(bad,0)} end up NEET or in the justice system</b> and only ${pct(trn,0)} go into training.`;
 }
 function renderAll(){
   st.v=(st.show.all||(st.show.with&&st.show.without))?'both':(st.show.with?'with':'without');
   const e=EX[st.f];$('#fsel').value=st.f;
-  $('#fn').textContent=`${e.d}: ${e.w.length.toLocaleString()} boys (${pct(e.w.length/NC,0)} of the cohort).`;
+  $('#fn').textContent=`Now comparing boys by: ${e.d.toLowerCase()}. ${e.w.length.toLocaleString()} boys (${pct(e.w.length/NC,0)} of the cohort) faced it by 17.`;
   document.querySelectorAll('#cmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.cm));
   document.querySelectorAll('#mseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===st.m));
   document.querySelectorAll('#vchk input').forEach(i=>i.checked=st.show[i.dataset.s]);
-  kpis();hero();fall();heat();roles();land();
+  kpis();glance();hero();fall();heat();roles();land();
 }
 $('#fsel').innerHTML=EXPS.map(e=>`<option value="${e.id}">${esc(e.n)}</option>`).join('');
 $('#fsel').onchange=e=>{st.f=e.target.value;renderAll()};
